@@ -1,0 +1,19 @@
+<UserControl x:Class="DynamicBar.Views.WeatherView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <StackPanel>
+  <Border Style="{StaticResource Tile}">
+   <DockPanel>
+    <TextBlock x:Name="Degrees" DockPanel.Dock="Right" FontSize="36" FontWeight="Light" Margin="8,0,0,0" Foreground="{StaticResource Mint}"/>
+    <StackPanel><TextBlock x:Name="Location" Text="Choose a city" Style="{StaticResource Heading}" TextTrimming="CharacterEllipsis"/>
+     <TextBlock x:Name="Summary" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+     <TextBlock x:Name="Range" FontSize="13" Margin="0,4,0,0"/></StackPanel>
+   </DockPanel>
+  </Border>
+  <TextBlock x:Name="Updated" Style="{StaticResource Caption}" Margin="2,5,0,1" TextWrapping="Wrap"/>
+  <TextBlock x:Name="ForecastError" Foreground="#F1C891" FontSize="12" TextWrapping="Wrap"/>
+  <DockPanel Margin="0,8,0,5"><Button DockPanel.Dock="Right" Content="Search" Style="{StaticResource Primary}" Click="SearchClick" Margin="6,0,0,0"/>
+   <TextBox x:Name="Query" AutomationProperties.Name="City name" ToolTip="City name" KeyDown="QueryKey" MaxLength="100"/></DockPanel>
+  <ComboBox x:Name="Matches" Visibility="Collapsed" AutomationProperties.Name="Matching cities" DisplayMemberPath="Label" SelectionChanged="SelectCity"/>
+  <TextBlock x:Name="SearchStatus" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+  <TextBlock Margin="0,8,0,0" Style="{StaticResource Caption}">Weather data by <Hyperlink NavigateUri="https://open-meteo.com/" RequestNavigate="Attribution" Foreground="{StaticResource Mint}">Open-Meteo</Hyperlink></TextBlock>
+ </StackPanel>
+</UserControl>

@@ -1,0 +1,24 @@
+<UserControl x:Class="DynamicBar.Views.PrompterView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <StackPanel>
+  <Border Style="{StaticResource Tile}" Padding="12">
+   <Grid>
+    <TextBox x:Name="Editor" AutomationProperties.Name="Teleprompter script" AcceptsReturn="True" TextWrapping="Wrap" Height="168" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" FontSize="16" TextChanged="Edited"/>
+    <TextBlock x:Name="Placeholder" Text="Paste or type your script…" Style="{StaticResource Caption}" Margin="10" VerticalAlignment="Top" IsHitTestVisible="False"/>
+    <ScrollViewer x:Name="Reader" Visibility="Collapsed" Height="168" VerticalScrollBarVisibility="Auto" CanContentScroll="False" Focusable="True" AutomationProperties.Name="Script reading area">
+      <TextBlock x:Name="Script" TextWrapping="Wrap" Margin="8,4,8,55" LineStackingStrategy="MaxHeight"/>
+    </ScrollViewer>
+   </Grid>
+  </Border>
+  <Grid Margin="0,12,0,8">
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <StackPanel><DockPanel><TextBlock x:Name="SpeedLabel" DockPanel.Dock="Right" Style="{StaticResource Caption}"/><TextBlock Text="Speed"/></DockPanel>
+    <Slider x:Name="Speed" Minimum="10" Maximum="150" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Scroll speed" ValueChanged="Tuning"/></StackPanel>
+   <StackPanel Grid.Column="2"><DockPanel><TextBlock x:Name="SizeLabel" DockPanel.Dock="Right" Style="{StaticResource Caption}"/><TextBlock Text="Type size"/></DockPanel>
+    <Slider x:Name="TypeSize" Minimum="16" Maximum="52" TickFrequency="1" IsSnapToTickEnabled="True" AutomationProperties.Name="Reading font size" ValueChanged="Tuning"/></StackPanel>
+  </Grid>
+  <DockPanel><Button x:Name="Run" Content="Start scrolling" Style="{StaticResource Primary}" DockPanel.Dock="Right" Click="Toggle"/>
+   <StackPanel Orientation="Horizontal"><Button x:Name="Edit" Content="Edit script" Style="{StaticResource Quiet}" Click="EditScript"/>
+    <Button Content="Restart" Click="Restart" Style="{StaticResource Quiet}"/></StackPanel>
+  </DockPanel>
+ </StackPanel>
+</UserControl>

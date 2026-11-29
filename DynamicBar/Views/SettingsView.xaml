@@ -1,0 +1,12 @@
+<UserControl x:Class="DynamicBar.Views.SettingsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <StackPanel>
+  <TextBlock Text="Settings" Style="{StaticResource Heading}" Margin="0,0,0,10"/>
+  <TextBlock Text="Display" Style="{StaticResource Caption}"/>
+  <ComboBox x:Name="Screens" DisplayMemberPath="Label" AutomationProperties.Name="Overlay display" SelectionChanged="MonitorChanged" Margin="0,3,0,10"/>
+  <TextBlock Text="Visibility shortcut" Style="{StaticResource Caption}"/>
+  <DockPanel Margin="0,3,0,0"><Button Content="Apply" DockPanel.Dock="Right" Margin="6,0,0,0" Click="Apply"/><TextBox x:Name="Gesture" AutomationProperties.Name="Visibility shortcut" KeyDown="ShortcutKey"/></DockPanel>
+  <TextBlock x:Name="ShortcutStatus" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+  <CheckBox x:Name="AutoStart" Content="Launch at sign-in" Click="ToggleLogin"/>
+  <TextBlock x:Name="SaveStatus" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+ </StackPanel>
+</UserControl>

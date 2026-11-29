@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\DynamicBar.ico</ApplicationIcon>
+    <!-- WPF owns the HWND and requires DPI awareness in the application manifest. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <Version>0.1.0</Version>
+    <AssemblyTitle>Dynamic Bar</AssemblyTitle>
+    <Product>Dynamic Bar</Product>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj"/>
+    <Resource Include="Assets/DynamicBar.ico"/>
+    <Resource Include="Assets/alert.wav"/>
+  </ItemGroup>
+</Project>
