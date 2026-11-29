@@ -1,0 +1,33 @@
+Dynamic Bar 0.1.0
+Windows 11 x64
+
+Extract the ZIP, open the DynamicBar folder and double-click DynamicBar.exe.
+Keep the files in this folder together. The .NET 10 Windows Desktop runtime
+is included.
+
+Click the pill below the webcam to open a tool. Click outside the panel or
+press Escape to collapse it. The teleprompter stays open across focus changes.
+Use its top-right chevron or press Escape while it has focus to dismiss it.
+
+Ctrl+Alt+Space toggles the bar. The tray icon has Show / hide, Settings and
+Exit. Settings includes the monitor, shortcut and optional launch at sign-in.
+
+Timer accepts seconds, mm:ss or hh:mm:ss. Click a finished timer alert,
+then Dismiss to silence it. The stopwatch operates independently.
+
+Music uses the Windows media session published by each player. With two
+players connected, choose a source from the menu above the artwork.
+
+Calc supports parentheses and decimals. Press Enter or equals to evaluate.
+Use Copy result to put the value on the clipboard.
+
+Weather uses Celsius. Search for a city and select the right region and
+country. Forecasts refresh every 15 minutes. Cached readings retain their
+last update time. Weather data and geocoding are provided by Open-Meteo.
+https://open-meteo.com/
+
+Prompt accepts pasted or typed scripts. Start scrolling, pause or restart.
+Adjust speed and type size, or use the reading area's scrollbar.
+
+The app saves data in %LocalAppData%\DynamicBar\. The source bundle includes
+the build instructions, automated checks and Windows acceptance procedure.

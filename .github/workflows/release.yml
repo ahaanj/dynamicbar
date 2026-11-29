@@ -22,7 +22,7 @@ jobs:
         run: |
           dotnet publish DynamicBar/DynamicBar.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false -o staging/DynamicBar
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item README.md staging/DynamicBar/
+          Copy-Item packaging/* staging/DynamicBar/ -Recurse
           Compress-Archive -Path staging/DynamicBar -DestinationPath DynamicBar-Windows-11-x64.zip
       - name: Publish release
         env:
