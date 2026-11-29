@@ -1,0 +1,30 @@
+name: Windows release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run automated checks
+        run: dotnet run --project Checks -c Release
+      - name: Publish and package
+        shell: pwsh
+        run: |
+          dotnet publish DynamicBar/DynamicBar.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false -o staging/DynamicBar
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item README.md staging/DynamicBar/
+          Compress-Archive -Path staging/DynamicBar -DestinationPath DynamicBar-Windows-11-x64.zip
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" DynamicBar-Windows-11-x64.zip --verify-tag --title "Dynamic Bar $env:GITHUB_REF_NAME" --notes "Extract the ZIP and run DynamicBar.exe from the DynamicBar folder. The .NET 10 desktop runtime is included. Automated checks passed. Live Windows desktop acceptance remains pending."
